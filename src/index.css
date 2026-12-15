@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #eef1f5;
+    --bg-surface: #ffffff;
+    --bg-subtle: #e4e9f0;
+    --ink-primary: #14181c;
+    --ink-secondary: #4c5661;
+    --ink-muted: #6e7885;
+    --brand-blue: #105090;
+    --brand-cyan: #1898b8;
+    --brand-crimson: #d01820;
+    --brand-navy: #092038;
+    --brand-soft: #e6f4f8;
+    --border-hairline: #d6dde6;
+  }
+
+  html {
+    font-family: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.028em;
+  }
+}
+
+/* Luminous Brand-Tinted Architectural Background Pattern (No Glassmorphism) */
+.bg-mono-canvas {
+  background-color: #f4f7fb;
+  background-image:
+    radial-gradient(rgba(16, 80, 144, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(16, 80, 144, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 152, 184, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+}
+
+.bg-brand-soft-band {
+  background: linear-gradient(180deg, #e7f2f8 0%, #eef6fa 55%, #f4f7fb 100%);
+  background-image:
+    radial-gradient(rgba(16, 80, 144, 0.09) 1px, transparent 1px),
+    linear-gradient(180deg, #e7f2f8 0%, #eef6fa 55%, #f4f7fb 100%);
+  background-size: 26px 26px, 100% 100%;
+}
+
+/* Brand Gradient Utilities (Solid, No Glassmorphism) */
+.brand-gradient {
+  background: linear-gradient(135deg, #105090 0%, #1898b8 100%);
+}
+
+.brand-gradient-deep {
+  background: linear-gradient(125deg, #092038 0%, #105090 58%, #1898b8 100%);
+}
+
+.brand-gradient-text {
+  background: linear-gradient(135deg, #105090 0%, #1898b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-accent-bar {
+  background: linear-gradient(90deg, #d01820 0%, #105090 50%, #1898b8 100%);
+}
+
+/* Solid Editorial Card */
+.editorial-card {
+  background-color: #ffffff;
+  border: 1px solid #d6dde6;
+  border-radius: 16px;
+}
+
+/* Keyframe Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scrollCue {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-left {
+  animation: fadeSlideLeft 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-right {
+  animation: fadeSlideRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scroll-cue {
+  animation: scrollCue 2s ease-in-out infinite;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll Reveal Classes controlled by IntersectionObserver */
+.reveal-base {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up {
+  transform: translateY(44px);
+}
+
+.reveal-left {
+  transform: translateX(48px);
+}
+
+.reveal-right {
+  transform: translateX(-48px);
+}
+
+.reveal-scale {
+  transform: scale(0.94);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base,
+  .animate-fade-up,
+  .animate-slide-left,
+  .animate-slide-right,
+  .animate-scroll-cue,
+  .marquee-track {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
